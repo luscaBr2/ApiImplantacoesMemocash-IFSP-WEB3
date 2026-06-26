@@ -1,0 +1,33 @@
+<div class="container">
+
+  <form #userForm="ngForm" (ngSubmit)="save(userForm)">
+    <div class="p-grid p-fluid login">
+
+      <div class="p-col-12 title">
+        <h1>Cadastro de Usuário</h1>
+      </div>
+
+      <div class="p-col-12">
+        <input pInputText type="text" name="nome" placeholder="Nome"
+          [(ngModel)]="usuario.nome" required>
+      </div>
+
+      <div class="p-col-12">
+        <input pInputText type="email" name="email" placeholder="E-mail"
+          [(ngModel)]="usuario.email" required>
+      </div>
+
+      <div class="p-col-12">
+        <input pInputText type="password" name="senha" placeholder="Senha"
+          [(ngModel)]="usuario.senha" required>
+      </div>
+
+      <div class="p-col-12">
+        <button pButton type="submit" label="Salvar" [disabled]="userForm.invalid"></button>
+        <a pButton label="Voltar" routerLink="/login" class="p-button-secondary ml-2"></a>
+      </div>
+
+    </div>
+  </form>
+
+</div>

@@ -1,0 +1,3 @@
+ALTER TABLE cliente_observacoes 
+ADD COLUMN data_comentario DATETIME DEFAULT NULL,
+ADD COLUMN data_mudanca_status DATETIME DEFAULT CURRENT_TIMESTAMP NOT NULL;

@@ -1,0 +1,37 @@
+<div class="container">
+
+  <p class="p-message p-message-error" *ngIf="msg">{{ msg }}</p>
+
+  <form autocomplete="off" #f="ngForm">
+    <div class="p-grid p-fluid login">
+
+      <div class="p-col-12 title">
+        <h1>Login</h1>
+      </div>
+
+      <div class="p-col-12">
+        <p>
+          <input pInputText type="email" name="email" placeholder="E-mail"
+            ngModel required #email>
+        </p>
+      </div>
+
+      <div class="p-col-12">
+        <p>
+          <input pInputText type="password" name="password" placeholder="Senha"
+            ngModel required #password>
+        </p>
+      </div>
+
+      <div class="p-col-12">
+        <p>
+          <button pButton type="submit" label="Login" [disabled]="!f.valid"
+            (click)="login(email.value, password.value)"></button>
+        </p>
+        <a pButton label="Cadastrar" routerLink="/usuarios/new"></a>
+      </div>
+
+    </div>
+  </form>
+
+</div>

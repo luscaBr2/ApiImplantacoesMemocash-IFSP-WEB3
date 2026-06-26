@@ -1,0 +1,342 @@
+@import "primeicons/primeicons.css";
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  color: #1e293b;
+  background-color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (min-width: 1200px) {
+  .container {
+    width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+}
+
+.kanban-board {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  padding: 1.5rem;
+  min-height: calc(100vh - 120px);
+  align-items: flex-start;
+}
+
+.kanban-column {
+  min-width: 280px;
+  max-width: 300px;
+  flex: 1;
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 1rem;
+  border: 1px solid #e2e8f0;
+  transition: all 0.2s ease;
+}
+
+.kanban-column-title {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.kanban-drop-list {
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.kanban-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 1rem;
+  cursor: grab;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.kanban-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  border-color: #cbd5e1;
+}
+
+.kanban-card:active {
+  cursor: grabbing;
+}
+
+.kanban-card-id {
+  color: #94a3b8;
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin-top: 0.25rem;
+}
+
+.kanban-card strong {
+  color: #0f172a;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.kanban-card div:last-child {
+  color: #475569;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+.cdk-drag-preview {
+  box-sizing: border-box;
+  border-radius: 8px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+}
+
+.cdk-drag-placeholder {
+  opacity: 0.3;
+}
+
+.cdk-drag-animating {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.kanban-drop-list.cdk-drop-list-dragging .kanban-card:not(.cdk-drag-placeholder) {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.login {
+  max-width: 420px;
+  margin: 4rem auto;
+  background: #ffffff;
+  padding: 2.5rem;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+.login .title h1 {
+  margin: 0 0 1.5rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #0f172a;
+  text-align: center;
+}
+
+.p-toast {
+  z-index: 10000 !important;
+}
+
+.p-toast .p-toast-message {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+  border-radius: 8px !important;
+}
+
+.p-toast .p-toast-message .p-toast-message-content {
+  padding: 1rem !important;
+  color: #0f172a !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.75rem !important;
+}
+
+.p-toast .p-toast-message .p-toast-summary {
+  font-weight: 600 !important;
+  color: #0f172a !important;
+  font-size: 0.9rem !important;
+}
+
+.p-toast .p-toast-message .p-toast-detail {
+  color: #475569 !important;
+  font-size: 0.85rem !important;
+  margin-top: 0.25rem !important;
+}
+
+.p-toast .p-toast-message .p-toast-message-icon,
+.p-toast .p-toast-message .p-toast-icon-close-icon {
+  color: #0f172a !important;
+}
+
+.p-toast .p-toast-message .p-toast-icon-close {
+  width: 1.75rem !important;
+  height: 1.75rem !important;
+  border-radius: 50% !important;
+  transition: background-color 0.2s ease !important;
+}
+
+.p-toast .p-toast-message .p-toast-icon-close:hover {
+  background-color: #f1f5f9 !important;
+}
+
+.status-history-card {
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.status-history-card.active-status {
+  border-color: #3b82f6 !important;
+  background-color: #eff6ff !important;
+}
+
+.p-dialog {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-radius: 12px !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+.p-dialog,
+.p-dialog * {
+  color: #0f172a !important;
+}
+
+.p-dialog .p-dialog-header {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+  padding: 1.5rem !important;
+  border-top-left-radius: 12px !important;
+  border-top-right-radius: 12px !important;
+}
+
+.p-dialog .p-dialog-header .p-dialog-title {
+  font-weight: 700 !important;
+  font-size: 1.25rem !important;
+  color: #0f172a !important;
+}
+
+.p-dialog .p-dialog-content {
+  background-color: #ffffff !important;
+  color: #334155 !important;
+  padding: 1.5rem !important;
+}
+
+.p-dialog .p-dialog-footer {
+  background-color: #ffffff !important;
+  border-top: 1px solid #f1f5f9 !important;
+  padding: 1rem 1.5rem !important;
+  border-bottom-left-radius: 12px !important;
+  border-bottom-right-radius: 12px !important;
+}
+
+.p-dialog .p-dialog-header-icons .p-dialog-header-icon {
+  color: #000000 !important;
+  width: 2rem !important;
+  height: 2rem !important;
+  border-radius: 50% !important;
+  transition: background-color 0.2s ease !important;
+}
+
+.p-dialog .p-dialog-header-icons .p-dialog-header-icon:hover {
+  background-color: #f1f5f9 !important;
+}
+
+.p-dialog,
+.p-dialog * {
+  color: #000000 !important;
+}
+
+.p-dialog .p-dialog-title,
+.p-dialog label,
+.p-dialog strong,
+.p-dialog span,
+.p-dialog div,
+.p-dialog i,
+.p-dialog .pi,
+.p-dialog .p-button,
+.p-dialog .p-button-label,
+.p-dialog .p-button-icon,
+.p-dialog .p-tag,
+.p-dialog .p-tag-value,
+.p-dialog .p-badge {
+  color: #000000 !important;
+}
+
+.p-dialog .text-xs,
+.p-dialog .text-sm,
+.p-dialog .text-md,
+.p-dialog .text-lg,
+.p-dialog .text-xl,
+.p-dialog .text-500,
+.p-dialog .text-600,
+.p-dialog .text-700,
+.p-dialog .text-800,
+.p-dialog .text-900,
+.p-dialog .text-color-secondary,
+.p-dialog .text-color {
+  color: #000000 !important;
+}
+
+.p-dialog input,
+.p-dialog textarea,
+.p-dialog .p-inputtext,
+.p-dialog p-inputnumber input {
+  background-color: #f1f5f9 !important;
+  color: #000000 !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 6px !important;
+  padding: 0.5rem 0.75rem !important;
+}
+
+.p-dialog input::placeholder,
+.p-dialog textarea::placeholder {
+  color: #0064ef !important;
+}
+
+.p-dialog input:focus,
+.p-dialog textarea:focus,
+.p-dialog .p-inputtext:focus {
+  border-color: #3b82f6 !important;
+  background-color: #ffffff !important;
+  outline: none !important;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2) !important;
+}
+
+.p-dialog .status-history-card {
+  background-color: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+.p-dialog .status-history-card.active-status {
+  background-color: #eff6ff !important;
+  border-color: #3b82f6 !important;
+}
+
+.p-dialog .p-button:not(.p-button-text):not(.p-button-outlined) {
+  background-color: #e2e8f0 !important;
+  border-color: #cbd5e1 !important;
+}
+
+.p-dialog .p-button:not(.p-button-text):not(.p-button-outlined):hover {
+  background-color: #cbd5e1 !important;
+  border-color: #94a3b8 !important;
+}
+
+.p-dialog .p-tag {
+  background-color: #e2e8f0 !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+.p-dialog .surface-50,
+.p-dialog .surface-100,
+.p-dialog .surface-200,
+.p-dialog .surface-card,
+.p-dialog .bg-bluegray-50,
+.p-dialog .surface-50 * {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+}
+
+.p-dialog .active-status .surface-50 {
+  background-color: #ffffff !important;
+}
